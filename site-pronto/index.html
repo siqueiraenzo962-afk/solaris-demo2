@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Projeto, instalação e acompanhamento de sistemas de energia solar para casas, empresas e indústrias. Site de demonstração.">
+<meta name="theme-color" content="#0C2A20">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Solaris Energia">
+<meta property="og:description" content="Projeto, instalação e acompanhamento de sistemas de energia solar para casas, empresas e indústrias. Site de demonstração.">
+<style>[hidden]{display:none!important}html{-webkit-text-size-adjust:100%}body{margin:0}img,video{max-width:100%}</style>
+<title>Solaris Energia</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="src/brand/tokens.css">
+<style>
+/* Conceito: moldura arredondada de vídeo com nome gigante, painéis cinza e um bloco escuro para as soluções; botões pílula com seta. Marca de visual único (sem tema escuro, por decisão). */
+:root { color-scheme: light; --gut: max(16px, env(safe-area-inset-left, 0px)); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--color-bg); color: var(--color-ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 500; line-height: 1.05; margin: 0; letter-spacing: -.02em; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid var(--color-sun); outline-offset: 3px; }
+.wrap { max-width: 1240px; margin-inline: auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.dim { color: #8d9891; }
+
+/* botão pílula com círculo de seta */
+.pill-btn { display: inline-flex; align-items: center; gap: 14px; padding: 6px 6px 6px 24px; border-radius: var(--radius-pill); background: var(--color-primary-dark); color: #fff; font: 600 .95rem/1 var(--font-body); border: 0; cursor: pointer; transition: gap .25s; }
+.pill-btn .arr { width: 40px; height: 40px; border-radius: 50%; background: #fff; color: var(--color-primary-dark); display: grid; place-items: center; transition: transform .25s; }
+.pill-btn:hover .arr { transform: rotate(-45deg); }
+.pill-btn.light { background: #fff; color: var(--color-primary-dark); }
+.pill-btn.light .arr { background: var(--color-primary-dark); color: #fff; }
+.pill-btn.sun { background: var(--color-sun); color: var(--color-on-sun); }
+.pill-btn.sun .arr { background: var(--color-primary-dark); color: #fff; }
+.pill-btn.lime { background: var(--color-accent); color: var(--color-on-accent); }
+.pill-btn.lime .arr { background: var(--color-primary-dark); color: var(--color-accent); }
+.arr svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tag { display: inline-flex; align-items: center; gap: 10px; font: 500 .8rem/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; }
+.tag::before { content: ""; width: 9px; height: 9px; background: currentColor; transform: rotate(45deg); border-radius: 2px; }
+
+/* HERO */
+.hero { position: relative; margin: 12px; height: min(880px, calc(100svh - 24px)); min-height: 640px; border-radius: var(--radius-xl); overflow: hidden; color: #fff; background: var(--color-primary-dark); isolation: isolate; }
+.hero .media, .hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% 50%; z-index: -2; }
+section[id], header[id] { scroll-margin-top: 90px; }
+.hnav { position: fixed; top: calc(22px + env(safe-area-inset-top, 0px)); left: 28px; right: 28px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; z-index: 50; padding: 6px 10px; border-radius: var(--radius-pill); color: #fff; border: 1px solid transparent; transition: background .3s, box-shadow .3s, border-color .3s, top .3s, left .3s, right .3s; }
+.hnav.solid { top: calc(10px + env(safe-area-inset-top, 0px)); left: 20px; right: 20px; background: var(--color-primary-dark); border-color: rgba(255,255,255,.1); box-shadow: 0 12px 32px rgba(7,21,15,.3); }
+.hnav.solid .links { background: rgba(255,255,255,.08); border-color: transparent; }
+.hnav.solid .links a.on { background: var(--color-accent); color: var(--color-on-accent); }
+.logo { display: inline-flex; align-items: center; gap: 10px; font: 500 1.35rem/1 var(--font-display); }
+.logo svg { width: 36px; height: 36px; }
+.links { display: flex; gap: 4px; padding: 5px; border-radius: var(--radius-pill); background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.28); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.links a { padding: 9px 18px; border-radius: var(--radius-pill); font-size: .9rem; font-weight: 500; }
+.links a.on { background: #fff; color: var(--color-primary-dark); }
+.hbot { position: absolute; left: 36px; right: 28px; bottom: 32px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; z-index: 3; }
+.hbot .lead { font-size: .95rem; max-width: 27em; color: rgba(255,255,255,.88); margin-bottom: 16px; }
+.hbot h1 { font-size: clamp(2.6rem, 6.4vw, 5.6rem); text-transform: uppercase; font-weight: 500; letter-spacing: -.03em; max-width: 8.5em; line-height: .98; color: rgba(255,255,255,.85); background: linear-gradient(100deg, rgba(255,255,255,.96) 0%, rgba(255,255,255,.74) 50%, rgba(255,255,255,.44) 100%); filter: drop-shadow(0 2px 3px rgba(7,21,15,.35)) drop-shadow(0 6px 28px rgba(7,21,15,.5)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; -webkit-text-stroke: 1.2px rgba(255,255,255,.7); }
+.hbot .go { margin-top: 24px; }
+.glass { display: flex; gap: 14px; align-items: stretch; }
+.gcard { width: 230px; padding: 18px; border-radius: var(--radius-lg); background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); display: flex; flex-direction: column; gap: 10px; }
+.gcard b { font: 500 2.6rem/1 var(--font-display); }
+.gcard span { font-size: .82rem; line-height: 1.45; color: rgba(255,255,255,.88); }
+.gcard img { border-radius: var(--radius-md); height: 92px; width: 100%; object-fit: cover; }
+.demo-tag { position: absolute; z-index: 3; left: 50%; transform: translateX(-50%); top: 22px; display: none; }
+@media (max-width: 960px) { .glass { display: none; } .hbot { left: 20px; right: 20px; } .hnav, .hnav.solid { left: 12px; right: 12px; grid-template-columns: auto 1fr; } .links { justify-self: end; max-width: 100%; overflow-x: auto; scrollbar-width: none; } .links a { padding: 8px 12px; font-size: .82rem; white-space: nowrap; } }
+@media (max-width: 560px) { .hero { min-height: 600px; border-radius: 28px; } .pill-btn { font-size: .88rem; } .lt { display: none; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
+.hero .pill-btn.light, .hero .pill-btn.sun { background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 5px 5px 5px 24px; }
+.hero .pill-btn.light .arr, .hero .pill-btn.sun .arr { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.6); }
+.hero .pill-btn.light:hover, .hero .pill-btn.sun:hover { background: rgba(255,255,255,.2); }
+.hero .pill-btn.light:hover .arr, .hero .pill-btn.sun:hover .arr { background: #fff; color: var(--color-primary-dark); }
+
+/* seções claras */
+.sec { padding-block: 96px 24px; }
+.split { display: grid; grid-template-columns: 1fr 1.5fr; gap: 40px; align-items: start; }
+.split .tag { padding-top: 10px; }
+.big { font: 500 clamp(1.6rem, 3.1vw, 2.5rem)/1.2 var(--font-display); letter-spacing: -.015em; }
+.sub { margin-top: 22px; color: var(--color-muted); max-width: 36em; }
+.split .pill-btn { margin-top: 28px; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 56px; }
+.tile { background: var(--color-panel); border-radius: var(--radius-lg); padding: 12px; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.tile img { width: 100%; aspect-ratio: 5/3.2; object-fit: cover; border-radius: 20px; }
+.tile div { padding: 0 12px 14px; }
+.tile h3 { font-size: 1.75rem; }
+.tile p { margin-top: 10px; color: var(--color-muted); font-size: .92rem; }
+.fine { margin-top: 16px; font-size: .78rem; color: var(--color-muted); }
+@media (max-width: 900px) { .split { grid-template-columns: 1fr; gap: 20px; } .tiles { grid-template-columns: 1fr; } .sec { padding-block: 64px 16px; } }
+
+/* bloco escuro: soluções */
+.dark { margin: 96px 12px 12px; background: var(--color-primary-dark); color: #fff; border-radius: var(--radius-xl); padding: clamp(28px, 5vw, 64px); }
+.dark .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+.dark h2 { font-size: clamp(2rem, 4.6vw, 3.8rem); max-width: 11em; margin-top: 18px; }
+.dark .tag { color: var(--color-accent); }
+.sv { display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px; margin-top: 48px; }
+.tabs { display: flex; flex-direction: column; border-top: 1px solid rgba(255,255,255,.16); }
+.tabs button { all: unset; cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding: 20px 4px; border-bottom: 1px solid rgba(255,255,255,.16); font: 500 1.5rem/1.1 var(--font-display); color: rgba(255,255,255,.5); transition: color .2s, padding .2s; }
+.tabs button:hover { color: #fff; }
+.tabs button[aria-selected="true"] { color: #fff; padding-left: 14px; box-shadow: inset 3px 0 0 var(--color-accent); }
+.tabs button i { font-style: normal; font: 500 .8rem/1 var(--font-body); color: rgba(255,255,255,.45); letter-spacing: .08em; }
+.stage { background: #10241b; border-radius: var(--radius-lg); padding: 14px; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.stage img { width: 100%; aspect-ratio: 16/9.5; object-fit: cover; border-radius: 20px; }
+.stage .info { padding: 4px 12px 12px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.stage h3 { font-size: 1.7rem; }
+.stage p { color: rgba(255,255,255,.72); font-size: .95rem; max-width: 34em; }
+@media (max-width: 900px) { .sv { grid-template-columns: 1fr; } .tabs button { font-size: 1.25rem; padding-block: 16px; } }
+
+/* como funciona */
+.how { margin: 12px; background: var(--color-panel); border-radius: var(--radius-xl); padding: clamp(28px, 5vw, 64px); }
+.how .head { display: grid; grid-template-columns: 1fr 1.5fr; gap: 40px; }
+.steps { display: grid; grid-template-columns: .9fr 1.4fr; gap: 24px; margin-top: 48px; }
+.steps figure { margin: 0; border-radius: var(--radius-lg); overflow: hidden; min-height: 320px; position: relative; background: var(--color-surface); }
+.steps figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.steps ol { list-style: none; margin: 0; padding: 0; background: var(--color-surface); border-radius: var(--radius-lg); }
+.steps li { display: grid; grid-template-columns: 76px 1fr; gap: 12px; padding: 22px 28px; border-bottom: 1px solid var(--color-line); }
+.steps li:last-child { border-bottom: 0; }
+.steps li b { font: 500 2rem/1 var(--font-display); color: var(--color-primary-light); font-variant-numeric: tabular-nums; }
+.steps li h4 { font-size: 1.3rem; }
+.steps li p { color: var(--color-muted); font-size: .92rem; margin-top: 6px; }
+@media (max-width: 900px) { .how .head, .steps { grid-template-columns: 1fr; } .steps figure { min-height: 220px; } .steps li { grid-template-columns: 52px 1fr; padding: 18px; } }
+
+/* orçamento */
+.quote { margin: 12px; border-radius: var(--radius-xl); background: var(--color-primary); color: #fff; padding: clamp(28px, 5vw, 64px); display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; position: relative; overflow: hidden; }
+.quote .tag { color: var(--color-accent); }
+.quote h2 { font-size: clamp(2.2rem, 4.8vw, 4rem); margin-top: 18px; }
+.quote .lead { margin-top: 20px; color: rgba(255,255,255,.78); max-width: 26em; }
+.contacts { margin-top: 28px; display: grid; gap: 8px; font-size: .92rem; color: rgba(255,255,255,.82); }
+.contacts span::before { content: "— "; color: var(--color-accent); }
+form { background: var(--color-surface); color: var(--color-ink); border-radius: var(--radius-lg); padding: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+label { display: flex; flex-direction: column; gap: 6px; font-size: .82rem; font-weight: 700; min-width: 0; }
+label.full { grid-column: 1 / -1; }
+input, select, textarea { font: 500 .95rem var(--font-body); color: var(--color-ink); background: var(--color-bg); border: 1.5px solid var(--color-line); border-radius: 14px; padding: 13px 14px; width: 100%; min-width: 0; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--color-primary-light); box-shadow: 0 0 0 3px rgba(31,107,79,.18); }
+textarea { min-height: 84px; resize: vertical; }
+form .pill-btn { justify-self: start; }
+#msg.err { color: #B3261E; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+#msg { grid-column: 1 / -1; font-size: .85rem; color: var(--color-success); font-weight: 700; min-height: 1.2em; }
+@media (max-width: 900px) { .quote { grid-template-columns: 1fr; gap: 32px; } form { grid-template-columns: 1fr; padding: 20px; } }
+
+
+/* ===== ANIMAÇÕES ===== */
+.hbot .lead { text-shadow: 0 1px 3px rgba(7,21,15,.55), 0 2px 18px rgba(7,21,15,.55); font-weight: 500; }
+.hnav .logo { text-shadow: 0 1px 12px rgba(7,21,15,.45); }
+.hnav:not(.solid) .links { background: rgba(7,21,15,.34); border-color: rgba(255,255,255,.3); }
+.hero .pill-btn.light, .hero .pill-btn.sun { background: rgba(7,21,15,.3); }
+.gcard { background: rgba(7,21,15,.3); }
+body { overflow-x: clip; }
+.hero video, .hero .media { scale: 1.12; animation: vz 2.4s cubic-bezier(.2,.8,.2,1) backwards; }
+@keyframes vz { from { scale: 1.45; } }
+@keyframes rise { from { opacity: 0; transform: translateY(44px); } }
+@keyframes drop { from { opacity: 0; transform: translateY(-30px); } }
+.hnav { animation: drop .9s .2s cubic-bezier(.2,.8,.2,1) backwards; }
+.hbot .lead { animation: rise 1s .35s cubic-bezier(.2,.8,.2,1) backwards; }
+.hbot h1 { animation: rise 1.2s .5s cubic-bezier(.2,.8,.2,1) backwards; }
+.hbot .go { animation: rise 1s .85s cubic-bezier(.2,.8,.2,1) backwards; }
+.gcard:nth-child(1) { animation: rise 1s 1.05s cubic-bezier(.2,.8,.2,1) backwards; }
+.gcard:nth-child(2) { animation: rise 1s 1.2s cubic-bezier(.2,.8,.2,1) backwards; }
+.gcard { transition: transform .4s; } .gcard:hover { transform: translateY(-8px); }
+
+.js .r { opacity: 0; transition: opacity .9s ease var(--d, 0ms), transform 1.1s cubic-bezier(.2,.8,.2,1) var(--d, 0ms); }
+.js .r-up { transform: translateY(56px); }
+.js .r-left { transform: translateX(-56px); }
+.js .r-right { transform: translateX(56px); }
+.js .r-scale { transform: scale(.9); }
+.js .r-zoom { transform: scale(.93) translateY(40px); transform-origin: 50% 100%; }
+.js .r.in { opacity: 1; transform: none; }
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .14em; margin-bottom: -.14em; }
+.wi { display: inline-block; }
+.js .r-split .wi { transform: translateY(115%); transition: transform 1s cubic-bezier(.2,.8,.2,1) calc(var(--i, 0) * 55ms); }
+.js .r-split.in .wi { transform: none; }
+.js .r-split { opacity: 1; transform: none; }
+.pw { overflow: hidden; border-radius: 20px; }
+.pw img { border-radius: 0; scale: 1.16; transition: opacity .5s; }
+.steps figure img { scale: 1.2; }
+.stage.swap .info, .stage.swap .pw img { opacity: 0; transform: translateY(18px); transition: none; }
+.stage .info { transition: opacity .6s, transform .7s cubic-bezier(.2,.8,.2,1); }
+.tile { transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .9s ease var(--d, 0ms); }
+.tile:hover { transform: translateY(-8px) !important; }
+.row { transition: background .25s; } .row:hover { background: var(--color-bg); }
+.steps li { transition: background .3s, opacity .9s ease var(--d, 0ms), transform 1.1s cubic-bezier(.2,.8,.2,1) var(--d, 0ms); }
+.steps li:hover { background: var(--color-bg); }
+.steps li b { transition: color .3s, transform .4s; } .steps li:hover b { color: var(--color-ink); transform: translateX(6px); }
+.marq { overflow: hidden; margin-top: 88px; user-select: none; }
+.marq .track { display: flex; width: max-content; font: 500 clamp(3rem, 9.5vw, 8.5rem)/1.05 var(--font-display); letter-spacing: -.03em; text-transform: uppercase; white-space: nowrap; }
+.marq .set { display: flex; align-items: center; flex: none; }
+.marq .set span { padding-right: .35em; color: transparent; -webkit-text-stroke: 1.4px var(--color-primary); }
+.marq .set span.f { color: var(--color-primary); -webkit-text-stroke: 0; }
+.marq .set i { width: .28em; height: .28em; background: var(--color-sun); border-radius: 50%; margin-right: .5em; flex: none; }
+.marq.alt { margin-top: 24px; }
+.marq.alt .set span { -webkit-text-stroke-color: var(--color-primary-light); }
+.prog { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; background: var(--color-accent); transform: scaleX(0); transform-origin: 0 50%; }
+/* ===== TÍTULO NO VÍDEO (atrás da casa) ===== */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.hero .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; scale: 1.04; animation: vz2 2.2s cubic-bezier(.2,.8,.2,1) backwards; z-index: 0; }
+@keyframes vz2 { from { scale: 1.16; } }
+html { overflow-x: clip; }
+.hero { height: auto; min-height: 0; aspect-ratio: 3 / 2; width: calc(100% - 24px); max-width: 1800px; margin: 12px auto; background: #79a2d6; }
+.hero .hero-img { object-position: 50% 50%; scale: 1; }
+@media (max-width: 900px) {
+  .hero { height: auto; min-height: 0; aspect-ratio: 3 / 2; width: auto; max-width: none; margin: 12px; border-radius: var(--radius-xl); overflow: hidden; background: #79a2d6; display: block; }
+  .hero { aspect-ratio: auto; padding-top: 72px; } .hero .hero-img { position: relative; inset: auto; display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; margin: 0; scale: 1; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%); mask-image: linear-gradient(to bottom, transparent 0, #000 22%); }
+  .hbot { position: absolute; left: 14px; right: 14px; bottom: 14px; padding: 0; background: none; display: block; z-index: 3; }
+  .hbot .lead { display: none; }
+  .hbot .go { margin-top: 0; padding: 9px 16px; font-size: .8rem; }
+}
+
+/* Benefícios: coluna esquerda com o painel */
+.lcol .tag { display: flex; padding: 10px 0 10px; border-bottom: 2px solid var(--color-accent); width: max-content; max-width: 100%; }
+.lcol .solo { display: block; width: 100%; max-width: 460px; margin-top: 36px; }
+.split .big .gr { color: var(--color-primary-light); }
+.js .big .gr .w { opacity: .22; }
+.split .big .dim { color: var(--color-ink); font-weight: 500; font-size: 1.12em; }
+.js .split .big .dim .w { opacity: .22; }
+.js .split .big .w.lit { opacity: 1; }
+@media (max-width: 900px) { .lcol .solo { max-width: 340px; margin-top: 20px; } }
+/* ===== MAIS ANIMAÇÃO NA ROLAGEM ===== */
+.js .big .w { opacity: .22; transition: opacity .4s; }
+.js .big .w.lit { opacity: 1; }
+.tile { }
+.steps li b { color: #aab5ae; }
+.steps li.act { background: var(--color-bg); }
+.steps li.act b { color: var(--color-primary-light); transform: translateX(6px); }
+.steps figure img { opacity: 0; scale: 1.18; transition: opacity 1s ease, scale 1.8s cubic-bezier(.2,.8,.2,1); }
+.steps figure img.on { opacity: 1; scale: 1.04; }
+.js .pw { clip-path: inset(100% 0 0 0 round 20px); transition: clip-path 1.2s cubic-bezier(.2,.8,.2,1) .15s; }
+.js .tile.in .pw, .js .stage.in .pw { clip-path: inset(0 0 0 0 round 20px); }
+.marq .set { }
+@media (min-width: 901px) { .steps figure { position: sticky; top: 96px; align-self: start; height: 470px; min-height: 0; } }
+
+/* encerramento: imagem de ponta a ponta, sem cantos arredondados */
+.endimg { position: relative; margin: 12px 0 0; overflow: hidden; background: #cfe0f3; }
+.endimg > img { display: block; width: 100%; height: auto; }
+.endimg .txt { position: absolute; left: clamp(20px, 4vw, 56px); bottom: clamp(18px, 5vw, 64px); max-width: min(24ch, 30%); color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.55), 0 2px 18px rgba(0,0,0,.45); }
+.endimg .txt b { display: block; font: 500 clamp(1.05rem, 2.2vw, 1.8rem)/1.1 var(--font-display); }
+.endimg .txt p { margin: 8px 0 0; font-size: clamp(.78rem, 1.2vw, 1rem); line-height: 1.45; }
+.endimg .txt small { display: block; margin-top: 12px; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; opacity: .9; }
+@media (max-width: 700px) { .endimg .txt { left: 14px; bottom: 10px; max-width: none; } .endimg .txt p, .endimg .txt small { display: none; } .endimg .txt b { font-size: .95rem; } }
+
+/* ===== MAIS ANIMAÇÕES (letras, ícones, imagens) ===== */
+.cwd { display: inline-block; white-space: nowrap; }
+.ch { display: inline-block; white-space: pre; }
+.js .r-chars { opacity: 1; transform: none; }
+.js .r-chars .ch { opacity: 0; transform: translateY(.75em) rotate(9deg); transition: opacity .5s ease calc(var(--c, 0) * 24ms), transform .85s cubic-bezier(.2,.8,.2,1) calc(var(--c, 0) * 24ms); }
+.js .r-chars.in .ch { opacity: 1; transform: none; }
+.ico { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--color-accent); color: var(--color-on-accent); margin-bottom: 14px; }
+.ico svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.js .ico { transform: scale(.4) rotate(-24deg); opacity: 0; transition: transform .9s cubic-bezier(.3,1.5,.4,1) .15s, opacity .5s ease .15s; }
+.js .r.in .ico { transform: none; opacity: 1; animation: bob 3.4s ease-in-out 1.6s infinite; }
+.js .ico svg * { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.2s ease .45s; }
+.js .r.in .ico svg * { stroke-dashoffset: 0; }
+@keyframes bob { 50% { translate: 0 -5px; } }
+.steps li { position: relative; }
+.steps li .ico { position: absolute; right: 24px; top: 50%; margin: 0; width: 46px; height: 46px; border-radius: 14px; background: var(--color-panel); color: var(--color-primary-light); margin-top: -23px; }
+.steps li .ico svg { width: 24px; height: 24px; }
+.steps li.act .ico { background: var(--color-accent); color: var(--color-on-accent); }
+.steps li .ico { transition: transform .9s cubic-bezier(.3,1.5,.4,1) .15s, opacity .5s ease .15s, background .3s, color .3s; }
+@media (max-width: 700px) { .steps li .ico { display: none; } }
+.tag { position: relative; }
+.tag::after { content: ''; width: 34px; height: 2px; background: currentColor; opacity: .55; transform: scaleX(0); transform-origin: left; transition: transform .9s cubic-bezier(.2,.8,.2,1) .45s; }
+.tag.in::after { transform: scaleX(1); }
+.lcol .tag::after { display: none; }
+.js .r.in .arr svg { animation: nudge 1.5s ease-in-out .9s 3; }
+@keyframes nudge { 50% { transform: translateX(5px); } }
+.js .tile:not(.in) .pw img { scale: 1.24; }
+.tile .pw img { transition: scale 1.6s cubic-bezier(.2,.8,.2,1); }
+.lcol .solo { }
+.endimg > img { }
+
+/* texto do hero: aparece palavra por palavra */
+.hbot .lead { animation: none; }
+.hbot .w { overflow: visible; }
+.js .hbot .r-split .wi { opacity: 0; transform: translateY(.9em); transition: opacity .8s ease calc(var(--i, 0) * 45ms), transform 1s cubic-bezier(.2,.8,.2,1) calc(var(--i, 0) * 45ms); }
+.js .hbot .r-split.in .wi { opacity: 1; transform: none; }
+
+/* desempenho: em celular/toque, sem desfoque */
+@media (max-width: 900px), (pointer: coarse) {
+  .links, .hero .pill-btn.light, .hero .pill-btn.sun, .gcard { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .links { background: rgba(7,21,15,.45); }
+  .js .r.in .ico, .js .r.in .arr svg { animation: none; }
+}
+/* vídeo no lugar de imagem (quando trocado pelo painel) */
+.gcard video { border-radius: var(--radius-md); height: 92px; width: 100%; object-fit: cover; }
+.tile video { width: 100%; aspect-ratio: 5/3.2; object-fit: cover; border-radius: 20px; }
+.stage video { width: 100%; aspect-ratio: 16/9.5; object-fit: cover; border-radius: 20px; display: block; }
+.steps figure video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s ease; }
+.steps figure video.on { opacity: 1; }
+.lcol video.solo { display: block; width: 100%; max-width: 460px; margin-top: 36px; border-radius: 20px; }
+/* projetos */
+.pj { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
+.pj-card { position: relative; background: var(--color-panel); border-radius: var(--radius-lg); padding: 12px; display: flex; flex-direction: column; gap: 16px; min-width: 0; transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .9s ease var(--d, 0ms); }
+.pj-card:hover { transform: translateY(-6px) !important; }
+.pj-card img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; border-radius: 20px; }
+.pj-card div { padding: 0 12px 14px; }
+.pj-cat { font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-primary-light); }
+.pj-card h3 { font-size: 1.4rem; margin-top: 6px; }
+.pj-card p { margin-top: 8px; color: var(--color-muted); font-size: .92rem; }
+.pj-ex { position: absolute; top: 24px; left: 24px; background: var(--color-sun); color: #0C1A14; border-radius: 999px; padding: 3px 10px; font-size: .72rem; font-weight: 800; }
+@media (max-width: 900px) { .pj { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div class="hnav" id="nav">
+  <a class="logo" href="#inicio"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="44" cy="20" r="11" fill="#F6BE2C"/><path d="M6 50 L18 28 H40 L28 50 Z" fill="#fff"/><path d="M26 50 L38 28 H58 L46 50 Z" fill="#C8F24F"/></svg><span class="lt">Solaris</span></a>
+  <nav class="links" aria-label="Principal"><a class="on" href="#inicio">Início</a><a href="#beneficios">Benefícios</a><a href="#solucoes">Soluções</a><a href="#projetos">Projetos</a><a href="#como">Como funciona</a></nav>
+</div>
+<header class="hero" id="inicio">
+  <h1 class="sr">Gere a sua própria energia</h1>
+  <img class="hero-img" src="public/media/hero-titulo.jpg" srcset="public/media/hero-titulo-m.jpg 900w, public/media/hero-titulo.jpg 1600w" sizes="100vw" alt="" fetchpriority="high">
+  <div class="hbot">
+    <div>
+      <p class="lead">Projeto, instalação e acompanhamento de sistemas fotovoltaicos para casas, empresas e indústrias.</p>
+      <a class="pill-btn sun go" href="#orcamento">Solicitar orçamento <span class="arr"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+    <div class="glass">
+      <div class="gcard"><b>05</b><span>etapas, do primeiro contato ao acompanhamento do sistema.</span></div>
+      <div class="gcard"><img src="public/media/hero-card.jpg" alt="Painéis solares sobre telhado de telhas laranja sob céu azul" width="640" height="427"><span><strong>Residencial, comercial e industrial.</strong> Cada projeto parte do seu consumo.</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="sec wrap" id="beneficios">
+  <div class="split">
+    <div class="lcol"><span class="tag">Benefícios da energia solar</span><img class="solo" loading="lazy" decoding="async" width="780" height="497" src="public/media/painel-solo.webp" alt="Painel solar fotovoltaico montado sobre estrutura de fixação"></div>
+    <div>
+      <h2 class="big"><span class="gr">Gere energia renovável com projeto feito para o seu consumo.</span> <span class="dim">Cada telhado tem uma realidade, e a proposta nasce da análise dela.</span></h2>
+      <p class="sub">A energia solar aproveita um recurso que chega todos os dias ao seu telhado. O quanto isso reduz a conta de luz depende do consumo, do local e das condições do contrato com a distribuidora.</p>
+      <a class="pill-btn" href="#orcamento">Falar com a equipe <span class="arr"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+  </div>
+  <div class="tiles">
+    <article class="tile"><img loading="lazy" decoding="async" src="public/media/sol-campo.jpg" alt="Campo com fileiras de painéis solares sob o céu azul"><div><h3>Energia renovável</h3><p>Geração a partir do sol, sem depender de combustível para produzir a própria eletricidade.</p></div></article>
+    <article class="tile"><img loading="lazy" decoding="async" src="public/media/sol-fileiras.jpg" alt="Fileira de módulos fotovoltaicos instalados no campo"><div><h3>Menos gasto com luz</h3><p>Possibilidade de reduzir a conta de eletricidade. O resultado varia caso a caso.</p></div></article>
+    <article class="tile"><img loading="lazy" decoding="async" src="public/media/sol-casa.jpg" alt="Casa com sistema solar instalado no telhado"><div><h3>Valorização do imóvel</h3><p>Um sistema bem instalado pode agregar valor ao imóvel, conforme o mercado local.</p></div></article>
+  </div>
+  <p class="fine">Textos e imagens de demonstração, a serem substituídos pelos do cliente.</p>
+</section>
+
+<section class="dark" id="solucoes">
+  <div class="top"><div><span class="tag">Soluções</span><h2>Soluções solares para cada tipo de projeto</h2></div><a class="pill-btn lime" href="#orcamento">Solicitar orçamento <span class="arr"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+  <div class="sv">
+    <div class="tabs" role="tablist" aria-label="Soluções">
+      <button role="tab" aria-selected="true" data-i="0">Residencial <i>01</i></button>
+      <button role="tab" aria-selected="false" data-i="1">Comercial <i>02</i></button>
+      <button role="tab" aria-selected="false" data-i="2">Industrial <i>03</i></button>
+      <button role="tab" aria-selected="false" data-i="3">Manutenção <i>04</i></button>
+      <button role="tab" aria-selected="false" data-i="4">Monitoramento <i>05</i></button>
+    </div>
+    <div class="stage" role="tabpanel" aria-live="polite">
+      <img id="s-img" src="public/media/sv-residencial.jpg" alt="">
+      <div class="info"><h3 id="s-t">Energia solar residencial</h3><p id="s-p">Sistemas dimensionados a partir do consumo da sua conta de luz, com projeto, instalação e acompanhamento.</p><a class="pill-btn light" href="#orcamento">Pedir orçamento <span class="arr"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="projetos">
+  <span class="tag">Projetos</span>
+  <h2 class="big">Nossos projetos</h2>
+  <p class="sub">Exemplos ilustrativos de como cada instalação é pensada para o imóvel e para o consumo.</p>
+  <div class="pj" id="pj-list">
+    <article class="pj-card"><img loading="lazy" decoding="async" src="public/media/sv-residencial.jpg" alt="" width="800" height="600"><div><span class="pj-cat">Residencial</span><h3>Projeto residencial</h3><p>Exemplo de apresentação de um sistema instalado em telhado residencial.</p></div><span class="pj-ex">Exemplo</span></article>
+    <article class="pj-card"><img loading="lazy" decoding="async" src="public/media/sv-comercial.jpg" alt="" width="800" height="600"><div><span class="pj-cat">Comercial</span><h3>Projeto comercial</h3><p>Exemplo de apresentação de um sistema para loja, escritório ou estabelecimento.</p></div><span class="pj-ex">Exemplo</span></article>
+    <article class="pj-card"><img loading="lazy" decoding="async" src="public/media/sv-industrial.jpg" alt="" width="800" height="600"><div><span class="pj-cat">Industrial</span><h3>Projeto industrial</h3><p>Exemplo de apresentação de um sistema de maior porte para uma operação industrial.</p></div><span class="pj-ex">Exemplo</span></article>
+  </div>
+  <p class="fine" id="pj-fine">Projetos de exemplo, a serem substituídos pelos do cliente.</p>
+</section>
+
+<section class="how" id="como">
+  <div class="head"><span class="tag">Como funciona</span><h2 class="big">Um processo completo, do planejamento à instalação. <span class="dim">Cada etapa é conduzida com a sua participação.</span></h2></div>
+  <div class="steps">
+    <figure><img src="public/media/cf-1.jpg" alt=""></figure>
+    <ol>
+      <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M4 5h16v11H9l-5 4z"/></svg></span><b>01</b><div><h4>Primeiro contato</h4><p>Você conta sobre o imóvel e o que espera do sistema.</p></div></li>
+      <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M3 20h18"/><path pathLength="1" d="M6 20v-7M11 20V6M16 20v-10"/></svg></span><b>02</b><div><h4>Análise do consumo</h4><p>Avaliamos a conta de luz e as características do local.</p></div></li>
+      <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M4 4h16v16H4z"/><path pathLength="1" d="M4 10h16M10 10v10"/></svg></span><b>03</b><div><h4>Desenvolvimento do projeto</h4><p>Dimensionamos o sistema e apresentamos a proposta.</p></div></li>
+      <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M14.7 6.3a4 4 0 0 0-5 5L3 18l3 3 6.7-6.7a4 4 0 0 0 5-5l-2.4 2.4-2.6-.6-.6-2.6z"/></svg></span><b>04</b><div><h4>Instalação</h4><p>A equipe instala e conecta o sistema com segurança.</p></div></li>
+      <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><b>05</b><div><h4>Acompanhamento</h4><p>Monitoramos a geração e prestamos suporte depois da instalação.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="quote" id="orcamento">
+  <div>
+    <span class="tag">Orçamento</span>
+    <h2>Vamos analisar o seu consumo?</h2>
+    <p class="lead">Preencha os dados e a equipe entra em contato para entender o seu projeto.</p>
+    <div class="contacts"><span>WhatsApp: a definir</span><span>Telefone: a definir</span><span>E-mail: a definir</span></div>
+  </div>
+  <form id="f">
+    <div class="hp" aria-hidden="true"><label>Não preencha este campo<input id="site" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <label>Nome<input id="nome" required autocomplete="name" maxlength="120"></label>
+    <label>Telefone<input id="tel" type="tel" required autocomplete="tel" maxlength="30"></label>
+    <label>Cidade<input id="cid" required maxlength="120"></label>
+    <label>Tipo de imóvel<select id="tipo"><option>Residência</option><option>Comércio</option><option>Indústria</option><option>Rural</option></select></label>
+    <label>Instalação desejada<select id="inst"><option>Não sei ainda</option><option>Sistema novo</option><option>Ampliação</option><option>Manutenção</option></select></label>
+    <label>Consumo médio (kWh/mês)<input id="kwh" inputmode="numeric" placeholder="Se souber" maxlength="8"></label>
+    <label class="full">Informações adicionais<textarea id="obs" maxlength="2000"></textarea></label>
+    <button class="pill-btn" type="submit">Enviar solicitação <span class="arr"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+    <p id="msg" role="status"></p>
+  </form>
+</section>
+
+</main>
+<div class="endimg">
+  <img loading="lazy" decoding="async" src="public/media/fim-solaris.jpg" alt="Casa com painéis solares no telhado ao pôr do sol, com a palavra Solaris em letras grandes e translúcidas no céu">
+  <div class="txt"><b>Solaris Energia</b><small>Site de demonstração</small></div>
+</div>
+<script src="public/site-config.js"></script>
+<script src="public/site-content.js"></script>
+<script>
+(window.SolarisContent ? window.SolarisContent.ready : Promise.resolve()).then(function () {
+  var SC = window.SolarisContent || { ov: { solu: {}, steps: {} } };
+  var nav = document.getElementById('nav'), hero = document.getElementById('inicio');
+  /* Rolagem do menu: recalcula o destino ao final, pois o layout muda durante a animação */
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    var id = a.getAttribute('href').slice(1); if (!id) return;
+    a.addEventListener('click', function (ev) {
+      var el = document.getElementById(id); if (!el) return;
+      ev.preventDefault();
+      var go = function (beh) { window.scrollTo({ top: el.getBoundingClientRect().top + (window.scrollY || 0) - 90, behavior: beh }); };
+      go('smooth'); setTimeout(function () { go('auto'); }, 900);
+      if (history.replaceState) history.replaceState(null, '', '#' + id);
+    });
+  });
+  var secs = Array.prototype.map.call(document.querySelectorAll('.links a'), function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  var navLinks = document.querySelectorAll('.links a'), tick = false;
+  function onScroll() {
+    tick = false;
+    var y = window.scrollY || document.documentElement.scrollTop || 0;
+    nav.classList.toggle('solid', y > hero.offsetHeight - 90);
+    var cur = 0;
+    secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= 140) cur = i; });
+    navLinks.forEach(function (a, i) { a.classList.toggle('on', i === cur); });
+  }
+  window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+  var data = [
+    ["Energia solar residencial", "Sistemas dimensionados a partir do consumo da sua conta de luz, com projeto, instalação e acompanhamento.", "public/media/sv-residencial.jpg"],
+    ["Energia solar comercial", "Para lojas, escritórios e estabelecimentos que querem reduzir a dependência da energia da distribuidora.", "public/media/sv-comercial.jpg"],
+    ["Energia solar industrial", "Projetos de maior porte, com estudo técnico do local e do perfil de consumo da operação.", "public/media/sv-industrial.jpg"],
+    ["Manutenção de sistemas", "Limpeza, inspeção e verificação periódica para manter o sistema funcionando como projetado.", "public/media/sv-manutencao.jpg"],
+    ["Monitoramento de geração", "Acompanhe a geração do sistema e identifique rapidamente quedas fora do esperado.", "public/media/sv-monitoramento.jpg"]
+  ];
+  var tabs = document.querySelectorAll('.tabs button');
+  tabs.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var d = data[+b.dataset.i];
+      tabs.forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+      var o = (SC.ov.solu || {})[+b.dataset.i] || {};
+      var tt = document.getElementById('s-t'), pp = document.getElementById('s-p'), im = document.getElementById('s-img');
+      if (SC.setText) { SC.setText(tt, o.t || d[0]); SC.setText(pp, o.p || d[1]); SC.setMedia(im, o.img || { src: d[2], kind: 'image', alt: '' }); }
+      else { tt.textContent = d[0]; pp.textContent = d[1]; im.src = d[2]; }
+    });
+  });
+  /* ---------- animações de rolagem (sobem e descem) ---------- */
+  var root = document.documentElement;
+  root.classList.add('js');
+  function mark(sel, kind, step) {
+    document.querySelectorAll(sel).forEach(function (el, i) {
+      el.classList.add('r', 'r-' + kind);
+      el.style.setProperty('--d', (i * (step || 0)) + 'ms');
+    });
+  }
+  function splitWords(el) {
+    var n = 0;
+    (function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+        if (c.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach(function (t) {
+            if (!t) return;
+            if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(' ')); return; }
+            var w = document.createElement('span'); w.className = 'w';
+            var wi = document.createElement('span'); wi.className = 'wi'; wi.style.setProperty('--i', n++); wi.textContent = t;
+            w.appendChild(wi); frag.appendChild(w);
+          });
+          node.replaceChild(frag, c);
+        } else if (c.nodeType === 1) { walk(c); }
+      });
+    })(el);
+    el.classList.add('r', 'r-split');
+  }
+  document.querySelectorAll('.big, .dark h2, .quote h2').forEach(splitWords);
+  mark('.split .tag, .dark .tag, .how .tag, .quote .tag', 'up');
+  mark('.sub, .fine, .contacts, .quote .lead', 'up');
+  mark('.split .pill-btn, .dark .top .pill-btn', 'up');
+  mark('.tile', 'up', 140);
+  mark('.pj-card', 'up', 120);
+  mark('.tabs button', 'left', 90);
+  mark('.stage', 'scale');
+  mark('.steps figure', 'scale');
+  mark('.steps li', 'right', 110);
+  mark('form label, form .pill-btn', 'up', 55);
+  mark('.contacts span', 'left', 100);
+  mark('.dark, .how, .quote', 'zoom');
+  document.querySelectorAll('.tile img, .stage img').forEach(function (img) {
+    var w = document.createElement('div'); w.className = 'pw';
+    img.parentNode.insertBefore(w, img); w.appendChild(img);
+  });
+
+  function splitChars(el) {
+    var txt = el.textContent, sty = [];
+    (function walk(nd, c, f) {
+      if (nd.nodeType === 3) { for (var q = 0; q < nd.nodeValue.length; q++) sty.push([c, f]); return; }
+      if (nd.nodeType !== 1) return;
+      Array.prototype.forEach.call(nd.childNodes, function (k) { walk(k, (nd.style && nd.style.color) || c, (nd.style && nd.style.fontFamily) || f); });
+    })(el, '', '');
+    el.setAttribute('aria-label', txt); el.textContent = '';
+    var cw = document.createElement('span'); cw.setAttribute('aria-hidden', 'true'); el.appendChild(cw);
+    var n = 0, pos = 0;
+    txt.split(/(\s+)/).forEach(function (part) {
+      if (!part) return;
+      if (/^\s+$/.test(part)) { cw.appendChild(document.createTextNode(' ')); n++; pos += part.length; return; }
+      var wd = document.createElement('span'); wd.className = 'cwd';
+      Array.prototype.forEach.call(part, function (ch) {
+        var sp = document.createElement('span'), st = sty[pos] || ['', '']; sp.className = 'ch';
+        if (st[0]) sp.style.color = st[0]; if (st[1]) sp.style.fontFamily = st[1];
+        pos += ch.length;
+        sp.style.setProperty('--c', n++); sp.textContent = ch; wd.appendChild(sp);
+      });
+      cw.appendChild(wd);
+    });
+    el.classList.add('r', 'r-chars');
+  }
+  document.querySelectorAll('.tile h3, .steps li h4, .tag, .endimg .txt b').forEach(splitChars);
+  mark('.lcol .solo', 'up');
+  mark('.endimg .txt small', 'up');
+
+  function offsetWords(el, off) { el.querySelectorAll('.wi').forEach(function (wi) { wi.style.setProperty('--i', (+wi.style.getPropertyValue('--i') || 0) + off); }); }
+  document.querySelectorAll('.hbot .lead, .gcard span').forEach(function (el, k) { splitWords(el); offsetWords(el, 6 + k * 8); });
+  document.querySelectorAll('.gcard b').forEach(splitChars);
+  function band(cls, beforeSel, words) {
+    var m = document.createElement('div'); m.className = 'marq ' + cls; m.setAttribute('aria-hidden', 'true');
+    var set = '<div class="set">' + words.map(function (t, i) { return '<span' + (i % 2 ? ' class="f"' : '') + '>' + t + '</span><i></i>'; }).join('') + '</div>';
+    m.innerHTML = '<div class="track">' + set + set + set + set + '</div>';
+    var ref = document.querySelector(beforeSel); ref.parentNode.insertBefore(m, ref); return m;
+  }
+  var prog = document.createElement('div'); prog.className = 'prog'; document.body.appendChild(prog);
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { e.target.classList.toggle('in', e.isIntersecting); });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('.r').forEach(function (el) { io.observe(el); });
+  var heroMedia = document.querySelectorAll('.hero-img'), hbot = document.querySelector('.hbot');
+  var parEls = [];
+  document.querySelectorAll('.pw').forEach(function (w) { parEls.push([w, w.firstElementChild]); });
+  var fig = document.querySelector('.steps figure'); if (fig) parEls.push([fig, fig.firstElementChild]);
+  var lite = window.matchMedia('(max-width: 900px), (pointer: coarse)').matches;
+  if (lite) document.querySelectorAll('.big .w').forEach(function (w) { w.classList.add('lit'); });
+  function motion() {
+    var y = window.scrollY || document.documentElement.scrollTop || 0, vh = window.innerHeight;
+    var H = hero.offsetHeight;
+    if (y < H + 200 && window.innerWidth > 900) {
+      heroMedia.forEach(function (v) { v.style.transform = 'translate3d(0,' + (y * 0.28).toFixed(1) + 'px,0)'; });
+      hbot.style.transform = 'translate3d(0,' + (-y * 0.18).toFixed(1) + 'px,0)';
+      hbot.style.opacity = Math.max(0, 1 - y / (H * 0.75)).toFixed(3);
+    }
+    var max = Math.max(1, document.documentElement.scrollHeight - vh);
+    prog.style.transform = 'scaleX(' + Math.min(1, y / max).toFixed(4) + ')';
+    if (!lite) {
+      var rs = parEls.map(function (p) { return p[0].getBoundingClientRect(); });
+      parEls.forEach(function (p, i) {
+        var r = rs[i]; if (r.bottom < -100 || r.top > vh + 100) return;
+        var c = r.top + r.height / 2 - vh / 2, lim = r.height * 0.07;
+        p[1].style.transform = 'translate3d(0,' + Math.max(-lim, Math.min(lim, -c * 0.06)).toFixed(1) + 'px,0)';
+      });
+    }
+  }
+  var mt = false;
+  window.addEventListener('scroll', function () { if (!mt) { mt = true; requestAnimationFrame(function () { mt = false; motion(); }); } }, { passive: true });
+  window.addEventListener('resize', motion);
+  motion();
+  var stage = document.querySelector('.stage');
+  tabs.forEach(function (b) {
+    b.addEventListener('click', function () {
+      stage.classList.add('swap'); void stage.offsetWidth;
+      requestAnimationFrame(function () { stage.classList.remove('swap'); });
+    });
+  });
+  /* ---------- extras de rolagem ---------- */
+  var bigs = [];
+  document.querySelectorAll('.big').forEach(function (b) { bigs.push([b, b.querySelectorAll('.w')]); });
+  var tiles = document.querySelectorAll('.tile'), tileSp = [0.06, -0.05, 0.08];
+  var stepLis = document.querySelectorAll('.steps li'), figEl = document.querySelector('.steps figure'), stepImgs = [];
+  if (figEl) {
+    var srcs = ['public/media/cf-1.jpg', 'public/media/cf-2.jpg', 'public/media/cf-3.jpg', 'public/media/cf-4.jpg', 'public/media/cf-5.jpg'];
+    figEl.innerHTML = '';
+    srcs.forEach(function (s, i) { var om = SC.ov.steps && SC.ov.steps[i], im = om && SC.makeMedia ? SC.makeMedia(om) : (function () { var x = document.createElement('img'); x.src = s; x.alt = ''; x.decoding = 'async'; return x; })(); if (!i) im.className = 'on'; figEl.appendChild(im); stepImgs.push(im); });
+    parEls = parEls.filter(function (p) { return p[0] !== figEl; });
+  }
+  var curStep = -1, sk = 0, lastY = 0, idle = 0, looping = false, hi = document.querySelector('.hero-img');
+  var so = document.querySelector('.lcol .solo'), ei = document.querySelector('.endimg > img'), lastStep = 0;
+  function extra() {
+    var y = window.scrollY || document.documentElement.scrollTop || 0, vh = window.innerHeight;
+    var now = performance.now(), doStep = !lite || now - lastStep > 120;
+    /* 1) leituras */
+    var rb = lite ? [] : bigs.map(function (p) { return p[0].getBoundingClientRect(); });
+    var rt = lite ? [] : Array.prototype.map.call(tiles, function (t) { return t.getBoundingClientRect(); });
+    var rl = doStep ? Array.prototype.map.call(stepLis, function (li) { return li.getBoundingClientRect(); }) : null;
+    var rso = !lite && so ? so.getBoundingClientRect() : null, rei = !lite && ei ? ei.getBoundingClientRect() : null;
+    /* 2) escritas */
+    rb.forEach(function (r, k) {
+      var p = bigs[k], pr = Math.max(0, Math.min(1, (vh * 0.9 - r.top) / (vh * 0.5))), n = Math.round(pr * p[1].length);
+      p[1].forEach(function (w, i) { w.classList.toggle('lit', i < n); });
+    });
+    rt.forEach(function (r, i) {
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      tiles[i].style.translate = '0 ' + ((r.top + r.height / 2 - vh / 2) * tileSp[i % 3]).toFixed(1) + 'px';
+    });
+    if (rl) {
+      lastStep = now;
+      var best = 0, bd = 1e9;
+      rl.forEach(function (r, i) { var d = Math.abs(r.top + r.height / 2 - vh * 0.5); if (d < bd) { bd = d; best = i; } });
+      if (best !== curStep) {
+        curStep = best;
+        stepLis.forEach(function (li, i) { li.classList.toggle('act', i === best); });
+        stepImgs.forEach(function (im, i) { im.classList.toggle('on', i === best); });
+      }
+    }
+    if (rso && rso.bottom > -200 && rso.top < vh + 200) { var sc = rso.top + rso.height / 2 - vh / 2; so.style.translate = (sc * -0.07).toFixed(1) + 'px 0'; so.style.rotate = Math.max(-5, Math.min(5, sc * 0.012)).toFixed(2) + 'deg'; }
+    if (rei && rei.bottom > 0 && rei.top < vh) { var ep = Math.max(0, Math.min(1, (vh - rei.top) / (vh + rei.height))); ei.style.scale = (1.14 - ep * 0.14).toFixed(4); }
+    if (!lite && hi && y < hero.offsetHeight && window.innerWidth > 900) hi.style.scale = (1 + y * 0.00018).toFixed(4);
+    var vel = y - lastY; lastY = y; sk = 0;
+    idle = vel ? 0 : idle + 1;
+  }
+  function tickx() { extra(); if (idle < 40 || Math.abs(sk) > 0.03) requestAnimationFrame(tickx); else looping = false; }
+  function kick() { idle = 0; if (!looping) { looping = true; requestAnimationFrame(tickx); } }
+  window.addEventListener('scroll', kick, { passive: true });
+  window.addEventListener('resize', kick);
+  kick();
+  var form = document.getElementById('f'), msg = document.getElementById('msg'), startedAt = 0, sending = false;
+  var val = function (id) { return document.getElementById(id).value; };
+  form.addEventListener('focusin', function () { if (!startedAt) startedAt = Date.now(); });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault(); if (sending) return;
+    var show = function (t, bad) { msg.textContent = t; msg.className = bad ? 'err' : ''; };
+    if (!SC.submitQuote) { show('Não foi possível enviar agora. Tente novamente em instantes.', true); return; }
+    var kw = val('kwh').replace(/\D/g, '');
+    var d = { name: val('nome'), phone: val('tel'), city: val('cid'), property: val('tipo'), install: val('inst'), kwh: kw === '' ? null : parseInt(kw, 10), notes: val('obs') };
+    var btn = form.querySelector('button[type=submit]'); sending = true; btn.disabled = true; form.setAttribute('aria-busy', 'true'); show('Enviando…', false);
+    SC.submitQuote(d, startedAt ? Date.now() - startedAt : 0, val('site')).then(function (r) {
+      if (r && r.ok) { form.reset(); startedAt = 0;
+        show(r.demo ? 'Demonstração: solicitação guardada apenas neste navegador. O envio real é ativado quando o banco de dados for conectado.' : 'Solicitação enviada! Entraremos em contato em breve.', false); }
+      else show((r && r.error) || 'Não foi possível enviar.', true);
+    }).then(function () { sending = false; btn.disabled = false; form.removeAttribute('aria-busy'); });
+  });
+});
+</script>
+
+</body>
+</html>

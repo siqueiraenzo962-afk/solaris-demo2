@@ -1,0 +1,36 @@
+/* GERADO por tools/build-tokens.mjs — não edite à mão. */
+:root {
+  --color-primary: #0C2A20;
+  --color-primary-dark: #07150F;
+  --color-primary-light: #1F6B4F;
+  --color-accent: #C8F24F;
+  --color-sun: #F6BE2C;
+  --color-bg: #F6F7F3;
+  --color-surface: #FFFFFF;
+  --color-panel: #ECEEE8;
+  --color-ink: #0C1A14;
+  --color-muted: #5E6B64;
+  --color-line: #DCE0D8;
+  --color-on-primary: #FFFFFF;
+  --color-on-sun: #0C1A14;
+  --color-on-accent: #07150F;
+  --color-success: #1E7F4F;
+  --color-warning: #8A5B00;
+  --color-danger: #B3261E;
+  --font-display: 'Outfit', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-xl: 40px;
+  --radius-pill: 999px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+  --shadow-card: 0 1px 2px rgba(7,21,15,.05), 0 10px 30px rgba(7,21,15,.07);
+}
